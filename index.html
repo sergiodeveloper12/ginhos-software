@@ -715,25 +715,21 @@ footer .copy{margin-top:16px;font-size:.9rem}
     btn.disabled=true;
     btn.textContent='ENVIANDO...';
     status.textContent='Enviando a sua mensagem...';
-    fetch('https://formsubmit.co/ajax/serginhophn@gmail.com',{
+    fetch('https://api.web3forms.com/submit',{
       method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({
-        nome:nome,
+        access_key:'1b534b9b-5f15-4139-9df6-f8b752c9a77e',
+        name:nome,
         email:email,
-        assunto:assunto,
-        mensagem:mensagem,
-        _replyto:email,
-        _subject:'[Ginho\'s Software] '+assunto,
-        _template:'table',
-        _captcha:'false'
+        subject:'[Ginho\'s Software] '+assunto,
+        message:mensagem,
+        from_name:"Ginho's Software - Site"
       })
     }).then(function(r){return r.json();}).then(function(data){
       if(data && (data.success===true || data.success==='true')){
         form.reset();
         status.textContent='Mensagem enviada com sucesso. Obrigado pelo contato!';
-      }else if(data && /activation/i.test(data.message||'')){
-        status.textContent='Mensagem recebida. O formulário está sendo ativado e ela será entregue em seguida.';
       }else{
         status.textContent='Não foi possível enviar agora. Tente de novo ou escreva para serginhophn@gmail.com.';
       }
