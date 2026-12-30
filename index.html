@@ -618,8 +618,8 @@ footer .copy{margin-top:16px;font-size:.9rem}
           <label for="fEmpresa">Não preencha este campo</label>
           <input id="fEmpresa" name="empresa" type="text" tabindex="-1" autocomplete="off">
         </div>
-        <button class="btn" type="submit" style="margin-top:4px">ENVIAR E-MAIL</button>
-        <p class="nota">Ao enviar, o seu aplicativo de e-mail abre com a mensagem já preenchida para serginhophn@gmail.com — é só conferir e apertar enviar por lá.</p>
+        <button class="btn" type="submit" id="btnEnviar" style="margin-top:4px">ENVIAR MENSAGEM</button>
+        <p class="nota" id="statusEnvio" role="status" aria-live="polite">Ao enviar, a sua mensagem vai direto para serginhophn@gmail.com.</p>
       </form>
     </div>
   </div>
@@ -684,9 +684,11 @@ footer .copy{margin-top:16px;font-size:.9rem}
   },{threshold:.1});
   els.forEach(function(e){io.observe(e)});
 })();
-// formulário de contato: valida e monta o e-mail (mailto), sem simular envio
+// formulário de contato: valida e envia direto para o e-mail da Ginho's Software
 (function(){
   var form=document.getElementById('formContato');
+  var btn=document.getElementById('btnEnviar');
+  var status=document.getElementById('statusEnvio');
   function campo(id,erroId,valido){
     var el=document.getElementById(id), er=document.getElementById(erroId);
     er.style.display=valido?'none':'block';
@@ -710,10 +712,37 @@ footer .copy{margin-top:16px;font-size:.9rem}
       if(primeiro){primeiro.focus();}
       return;
     }
-    var corpo='Nome: '+nome+'\nE-mail: '+email+'\n\n'+mensagem;
-    window.location.href='mailto:serginhophn@gmail.com'
-      +'?subject='+encodeURIComponent(assunto)
-      +'&body='+encodeURIComponent(corpo);
+    btn.disabled=true;
+    btn.textContent='ENVIANDO...';
+    status.textContent='Enviando a sua mensagem...';
+    fetch('https://formsubmit.co/ajax/serginhophn@gmail.com',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({
+        nome:nome,
+        email:email,
+        assunto:assunto,
+        mensagem:mensagem,
+        _replyto:email,
+        _subject:'[Ginho\'s Software] '+assunto,
+        _template:'table',
+        _captcha:'false'
+      })
+    }).then(function(r){return r.json();}).then(function(data){
+      if(data && (data.success===true || data.success==='true')){
+        form.reset();
+        status.textContent='Mensagem enviada com sucesso. Obrigado pelo contato!';
+      }else if(data && /activation/i.test(data.message||'')){
+        status.textContent='Mensagem recebida. O formulário está sendo ativado e ela será entregue em seguida.';
+      }else{
+        status.textContent='Não foi possível enviar agora. Tente de novo ou escreva para serginhophn@gmail.com.';
+      }
+    }).catch(function(){
+      status.textContent='Não foi possível enviar agora. Tente de novo ou escreva para serginhophn@gmail.com.';
+    }).finally(function(){
+      btn.disabled=false;
+      btn.textContent='ENVIAR MENSAGEM';
+    });
   });
 })();
 </script>
