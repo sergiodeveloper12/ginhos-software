@@ -504,7 +504,7 @@ footer .copy{margin-top:16px;font-size:.9rem}
         <div class="seal novidade" role="img" aria-label="Em breve — novidade"><div class="burst"></div><span>Em breve<br>— novidade</span></div>
         <div class="app-ico" aria-hidden="true">🎫</div>
         <span class="cat">ITSM · Gestão de chamados e suporte</span>
-        <h3>Aureon Service Desk</h3>
+        <h3>Aureon ITSM</h3>
         <ul class="feats">
           <li>Abertura de chamados: registro rápido de solicitações e incidentes.</li>
           <li>Fila de atendimento: organização dos chamados por equipe e responsável.</li>
@@ -517,7 +517,7 @@ footer .copy{margin-top:16px;font-size:.9rem}
         </ul>
         <p class="highlight">Suporte organizado, do chamado à solução.</p>
         <button class="btn" type="button" id="btnOrcamentoItsm" aria-expanded="false" aria-controls="formOrcamentoItsm">Quero um orçamento desse app</button>
-        <form class="form-orcamento" id="formOrcamentoItsm" novalidate aria-label="Pedido de orçamento do Aureon Service Desk" hidden>
+        <form class="form-orcamento" id="formOrcamentoItsm" novalidate aria-label="Pedido de orçamento do Aureon ITSM" hidden>
           <div class="field">
             <label for="ItsmNome">Nome</label>
             <input id="ItsmNome" name="nome" type="text" autocomplete="name" required>
@@ -548,7 +548,7 @@ footer .copy{margin-top:16px;font-size:.9rem}
         <div class="seal novidade" role="img" aria-label="Em breve — novidade"><div class="burst"></div><span>Em breve<br>— novidade</span></div>
         <div class="app-ico" aria-hidden="true">🖥️</div>
         <span class="cat">Suporte remoto · Acesso seguro</span>
-        <h3>Aureon Acesso Remoto</h3>
+        <h3>Aureon Service Desk</h3>
         <ul class="feats">
           <li>Acesso remoto seguro: conexão com código temporário e autorização na tela do cliente.</li>
           <li>Transferência de arquivos: envio e recebimento de arquivos durante o atendimento.</li>
@@ -558,7 +558,7 @@ footer .copy{margin-top:16px;font-size:.9rem}
         </ul>
         <p class="highlight">Ajuda na tela do cliente, com segurança e permissão.</p>
         <button class="btn" type="button" id="btnOrcamentoRemoto" aria-expanded="false" aria-controls="formOrcamentoRemoto">Quero um orçamento desse app</button>
-        <form class="form-orcamento" id="formOrcamentoRemoto" novalidate aria-label="Pedido de orçamento do Aureon Acesso Remoto" hidden>
+        <form class="form-orcamento" id="formOrcamentoRemoto" novalidate aria-label="Pedido de orçamento do Aureon Service Desk" hidden>
           <div class="field">
             <label for="RemotoNome">Nome</label>
             <input id="RemotoNome" name="nome" type="text" autocomplete="name" required>
@@ -1062,7 +1062,7 @@ footer .copy{margin-top:16px;font-size:.9rem}
   });
 })();
 
-// botões de orçamento do Aureon Service Desk e do Aureon Acesso Remoto
+// botões de orçamento do Aureon ITSM e do Aureon Service Desk
 (function(){
   function initOrcamento(prefix,produto){
     var btn=document.getElementById('btnOrcamento'+prefix);
@@ -1138,8 +1138,8 @@ footer .copy{margin-top:16px;font-size:.9rem}
       });
     });
   }
-  initOrcamento('Itsm','Aureon Service Desk');
-  initOrcamento('Remoto','Aureon Acesso Remoto');
+  initOrcamento('Itsm','Aureon ITSM');
+  initOrcamento('Remoto','Aureon Service Desk');
 })();
 </script>
 </body>
