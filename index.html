@@ -96,8 +96,9 @@ section{padding:78px 0}
 h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;line-height:1.15;margin:10px 0 16px}
 .lead{color:var(--muted);font-size:1.12rem;max-width:800px}
 .lead + .lead{margin-top:14px}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;animation:revealSeguranca .7s ease 4s forwards}
 .reveal.in{opacity:1;transform:none}
+@keyframes revealSeguranca{to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero .logo-big,.seal{animation:none}html{scroll-behavior:auto}}
 
 /* linha do tempo */
@@ -901,14 +902,32 @@ footer .copy{margin-top:16px;font-size:.9rem}
     apply(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
   });
 })();
-// aparecer ao rolar
+// aparecer ao rolar (robusto no celular: seção alta nunca fica invisível)
 (function(){
-  var els=document.querySelectorAll('.reveal');
-  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var els=Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  function mostrar(e){e.classList.add('in');}
+  function mostrarTodos(){els.forEach(mostrar);}
+  // já entrou na tela ou já passou dela (rolagem rápida / âncora / voltar)
+  function verificar(){
+    var limite=window.innerHeight*0.95;
+    els.forEach(function(e){
+      if(e.classList.contains('in'))return;
+      var r=e.getBoundingClientRect();
+      if(r.top<limite)mostrar(e);
+    });
+  }
+  if(!('IntersectionObserver' in window)){mostrarTodos();return;}
   var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){ if(en.isIntersecting){en.target.classList.add('in'); io.unobserve(en.target);} });
-  },{threshold:.1});
+    entries.forEach(function(en){ if(en.isIntersecting){mostrar(en.target); io.unobserve(en.target);} });
+  },{threshold:0,rootMargin:'0px 0px 10% 0px'});
   els.forEach(function(e){io.observe(e)});
+  verificar();
+  window.addEventListener('scroll',verificar,{passive:true});
+  window.addEventListener('resize',verificar);
+  window.addEventListener('orientationchange',verificar);
+  // rede de segurança: nada pode ficar invisível para sempre
+  setTimeout(verificar,600);
+  setTimeout(mostrarTodos,3500);
 })();
 // formulário de contato: valida e envia direto para o e-mail da Ginho's Software
 (function(){
