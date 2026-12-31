@@ -132,6 +132,13 @@ html[data-theme="light"] .app-card.treinai{background:linear-gradient(150deg,#ff
 html[data-theme="light"] .app-card.penatrilha{background:linear-gradient(150deg,#dcf5e6,#e3f1ff)}
 .app-card.subnetlab{background:linear-gradient(150deg,#0a2436,#1d1038)}
 html[data-theme="light"] .app-card.subnetlab{background:linear-gradient(150deg,#e2f2ff,#efe7ff)}
+.app-card.aureon{background:linear-gradient(150deg,#2b1d05,#160f33)}
+html[data-theme="light"] .app-card.aureon{background:linear-gradient(150deg,#fff3d6,#ece5ff)}
+.form-orcamento{margin-top:20px}
+.form-orcamento[hidden]{display:none}
+.form-orcamento .field{margin-bottom:14px}
+.form-orcamento textarea{min-height:90px}
+.form-orcamento .btn{margin-top:4px}
 .seal.novidade span{font-size:.8rem;padding:0 18px}
 .interesse-status{margin-top:14px;font-weight:700;color:var(--text)}
 .btn[disabled]{opacity:.65;cursor:default;transform:none}
@@ -446,6 +453,51 @@ footer .copy{margin-top:16px;font-size:.9rem}
         <p class="highlight">Sua rede desenhada e calculada num lugar só.</p>
         <button class="btn" type="button" id="btnInteresseSubnetLab">Tenho interesse nesse app</button>
         <p class="interesse-status" id="statusInteresseSubnetLab" role="status" aria-live="polite"></p>
+      </article>
+      <article class="app-card aureon">
+        <div class="seal novidade" role="img" aria-label="Em breve — novidade"><div class="burst"></div><span>Em breve<br>— novidade</span></div>
+        <div class="app-ico" aria-hidden="true">🤝</div>
+        <span class="cat">CRM · Relacionamento com clientes</span>
+        <h3>Aureon CRM</h3>
+        <p>Um CRM sob medida para varejo e empresas que querem conhecer melhor os seus clientes, vender mais para quem já comprou e não deixar ninguém esquecido.</p>
+        <ul class="feats">
+          <li>Cadastro de clientes completo e organizado</li>
+          <li>Histórico de compras de cada cliente</li>
+          <li>Lembrete de aniversários para fortalecer o relacionamento</li>
+          <li>Clientes sumidos identificados para reativar</li>
+          <li>Campanhas por WhatsApp para a sua base de clientes</li>
+          <li>Relatórios de vendas claros para decidir melhor</li>
+          <li>Login com cadastro de usuário e criptografia</li>
+          <li>Roda em Windows, com servidor seguro</li>
+        </ul>
+        <p class="highlight">Aureon. Inteligência que conecta negócios.</p>
+        <button class="btn" type="button" id="btnOrcamentoAureon" aria-expanded="false" aria-controls="formOrcamentoAureon">Quero um orçamento desse app</button>
+        <form class="form-orcamento" id="formOrcamentoAureon" novalidate aria-label="Pedido de orçamento do Aureon CRM" hidden>
+          <div class="field">
+            <label for="oNome">Nome</label>
+            <input id="oNome" name="nome" type="text" autocomplete="name" required>
+            <p class="erro" id="eoNome">Por favor, escreva o seu nome.</p>
+          </div>
+          <div class="field">
+            <label for="oEmpresa">Empresa</label>
+            <input id="oEmpresa" name="empresa" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="oContato">WhatsApp ou e-mail</label>
+            <input id="oContato" name="contato" type="text" autocomplete="email" required>
+            <p class="erro" id="eoContato">Por favor, escreva um WhatsApp ou e-mail válido.</p>
+          </div>
+          <div class="field">
+            <label for="oMensagem">Mensagem (opcional)</label>
+            <textarea id="oMensagem" name="mensagem"></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="oSite">Não preencha este campo</label>
+            <input id="oSite" name="site" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="btn" type="submit" id="btnEnviarOrcamento">Enviar pedido de orçamento</button>
+        </form>
+        <p class="interesse-status" id="statusOrcamentoAureon" role="status" aria-live="polite"></p>
       </article>
 
     </div>
@@ -845,6 +897,81 @@ footer .copy{margin-top:16px;font-size:.9rem}
       btn.disabled=false;
       btn.textContent='Tenho interesse nesse app';
       status.textContent='Não foi possível registrar agora. Tente de novo daqui a pouco.';
+    });
+  });
+})();
+// botão de orçamento do Aureon CRM: abre o formulário e envia o pedido para o e-mail da Ginho's Software
+(function(){
+  var btn=document.getElementById('btnOrcamentoAureon');
+  var form=document.getElementById('formOrcamentoAureon');
+  var status=document.getElementById('statusOrcamentoAureon');
+  var btnEnviar=document.getElementById('btnEnviarOrcamento');
+  if(!btn||!form||!status||!btnEnviar){return;}
+  btn.addEventListener('click',function(){
+    var abrir=form.hidden;
+    form.hidden=!abrir;
+    btn.setAttribute('aria-expanded',abrir?'true':'false');
+    if(abrir){document.getElementById('oNome').focus();}
+  });
+  function campo(id,erroId,valido){
+    var el=document.getElementById(id), er=document.getElementById(erroId);
+    er.style.display=valido?'none':'block';
+    el.setAttribute('aria-invalid',valido?'false':'true');
+    return valido;
+  }
+  form.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(document.getElementById('oSite').value){return;} // campo armadilha anti-spam
+    var nome=document.getElementById('oNome').value.trim();
+    var empresa=document.getElementById('oEmpresa').value.trim();
+    var contato=document.getElementById('oContato').value.trim();
+    var mensagem=document.getElementById('oMensagem').value.trim();
+    var emailValido=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contato);
+    var whatsValido=contato.replace(/\D/g,'').length>=8;
+    var ok=true;
+    ok=campo('oNome','eoNome',nome.length>=2)&&ok;
+    ok=campo('oContato','eoContato',emailValido||whatsValido)&&ok;
+    if(!ok){
+      var primeiro=form.querySelector('[aria-invalid="true"]');
+      if(primeiro){primeiro.focus();}
+      return;
+    }
+    btnEnviar.disabled=true;
+    btnEnviar.textContent='Enviando...';
+    status.textContent='Enviando o seu pedido de orçamento...';
+    var corpo='Pedido de orçamento do Aureon CRM pelo site da Ginho\'s Software.\n\n'
+      +'Nome: '+nome+'\n'
+      +(empresa?'Empresa: '+empresa+'\n':'')
+      +'WhatsApp ou e-mail: '+contato+'\n'
+      +(mensagem?'\nMensagem: '+mensagem+'\n':'');
+    var payload={
+      access_key:'1b534b9b-5f15-4139-9df6-f8b752c9a77e',
+      name:nome,
+      subject:"[Ginho's Software] Pedido de orçamento — Aureon CRM",
+      message:corpo,
+      from_name:"Ginho's Software - Site"
+    };
+    if(emailValido){payload.email=contato;}
+    fetch('https://api.web3forms.com/submit',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(payload)
+    }).then(function(r){return r.json();}).then(function(data){
+      if(data && (data.success===true || data.success==='true')){
+        form.reset();
+        form.hidden=true;
+        btn.setAttribute('aria-expanded','false');
+        btn.disabled=true;
+        btn.textContent='Pedido enviado ✓';
+        status.textContent='Obrigado! Seu pedido de orçamento foi enviado e a gente responde em breve.';
+      }else{
+        status.textContent='Não foi possível enviar agora. Tente de novo ou escreva para serginhophn@gmail.com.';
+      }
+    }).catch(function(){
+      status.textContent='Não foi possível enviar agora. Tente de novo ou escreva para serginhophn@gmail.com.';
+    }).finally(function(){
+      btnEnviar.disabled=false;
+      btnEnviar.textContent='Enviar pedido de orçamento';
     });
   });
 })();
