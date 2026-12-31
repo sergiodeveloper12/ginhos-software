@@ -141,6 +141,8 @@ html[data-theme="light"] .app-card.tocae{background:linear-gradient(150deg,#efe7
 html[data-theme="light"] .app-card.treinai{background:linear-gradient(150deg,#ffe9dd,#e2f2ff)}
 .app-card.penatrilha{background:linear-gradient(150deg,#06281c,#0a2a4d)}
 html[data-theme="light"] .app-card.penatrilha{background:linear-gradient(150deg,#dcf5e6,#e3f1ff)}
+.app-card.rumocerto{background:linear-gradient(150deg,#0a2a4d,#2b1206)}
+html[data-theme="light"] .app-card.rumocerto{background:linear-gradient(150deg,#e3f1ff,#ffe9dd)}
 .app-card.subnetlab{background:linear-gradient(150deg,#0a2436,#1d1038)}
 html[data-theme="light"] .app-card.subnetlab{background:linear-gradient(150deg,#e2f2ff,#efe7ff)}
 .app-card.aureon{background:linear-gradient(150deg,#2b1d05,#160f33)}
@@ -461,6 +463,23 @@ footer .copy{margin-top:16px;font-size:.9rem}
         <p class="highlight">Um passo de cada vez, uma trilha de cada vez.</p>
         <p class="credits"><strong>Idealização e créditos: Adriana Froes da Silva</strong><br>Colaboração: Sergio Adriano Faria</p>
         <span class="btn ghost" aria-label="Pé na Trilha, em breve">Em breve</span>
+      </article>
+      <article class="app-card rumocerto">
+        <div class="seal" role="img" aria-label="Em breve"><div class="burst"></div><span>Em<br>breve</span></div>
+        <div class="app-ico" aria-hidden="true">🧭</div>
+        <span class="cat">GPS · Navegação do dia a dia</span>
+        <h3>Rumo Certo</h3>
+        <p>O GPS da família Tomaê: navegação simples e direta para chegar aonde você precisa, de carro, moto, a pé ou bicicleta.</p>
+        <ul class="feats">
+          <li>Cadastro com nome, placa e veículo, tudo guardado no seu celular</li>
+          <li>Busca por categorias: restaurantes, farmácias, postos, parques, escolas e mais</li>
+          <li>Rotas de carro, moto, a pé e bicicleta, com alternativas para escolher</li>
+          <li>Salvar Casa e Trabalho e compartilhar o destino com quem quiser</li>
+          <li>Bússola, configurações do seu jeito e transporte coletivo pelo Google Maps</li>
+        </ul>
+        <p class="highlight">Seu caminho, no rumo certo.</p>
+        <button class="btn" type="button" id="btnInteresseRumoCerto">Tenho interesse nesse app</button>
+        <p class="interesse-status" id="statusInteresseRumoCerto" role="status" aria-live="polite"></p>
       </article>
       <article class="app-card subnetlab">
         <div class="seal novidade" role="img" aria-label="Em breve — novidade"><div class="burst"></div><span>Em breve<br>— novidade</span></div>
@@ -1017,6 +1036,49 @@ footer .copy{margin-top:16px;font-size:.9rem}
         try{localStorage.setItem('interesseSubnetLab','1');}catch(e){}
         btn.textContent='Interesse registrado ✓';
         status.textContent='Obrigado pelo interesse! Se muita gente quiser, a gente constrói o SubnetLab.';
+      }else{
+        btn.disabled=false;
+        btn.textContent='Tenho interesse nesse app';
+        status.textContent='Não foi possível registrar agora. Tente de novo daqui a pouco.';
+      }
+    }).catch(function(){
+      btn.disabled=false;
+      btn.textContent='Tenho interesse nesse app';
+      status.textContent='Não foi possível registrar agora. Tente de novo daqui a pouco.';
+    });
+  });
+})();
+// botão de interesse no Rumo Certo: registra o interesse no e-mail da Ginho's Software
+(function(){
+  var btn=document.getElementById('btnInteresseRumoCerto');
+  var status=document.getElementById('statusInteresseRumoCerto');
+  if(!btn||!status){return;}
+  try{
+    if(localStorage.getItem('interesseRumoCerto')){
+      btn.disabled=true;
+      btn.textContent='Interesse registrado ✓';
+      status.textContent='Obrigado! Seu interesse já está registrado.';
+      return;
+    }
+  }catch(e){}
+  btn.addEventListener('click',function(){
+    btn.disabled=true;
+    btn.textContent='Registrando...';
+    fetch('https://api.web3forms.com/submit',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({
+        access_key:'1b534b9b-5f15-4139-9df6-f8b752c9a77e',
+        name:'Interessado no Rumo Certo',
+        subject:"[Ginho's Software] Interesse no Rumo Certo",
+        message:'Uma pessoa clicou em "Tenho interesse nesse app" no cartão do Rumo Certo no site da Ginho\'s Software.',
+        from_name:"Ginho's Software - Site"
+      })
+    }).then(function(r){return r.json();}).then(function(data){
+      if(data && (data.success===true || data.success==='true')){
+        try{localStorage.setItem('interesseRumoCerto','1');}catch(e){}
+        btn.textContent='Interesse registrado ✓';
+        status.textContent='Obrigado pelo interesse! Em breve o Rumo Certo chega pra todo mundo.';
       }else{
         btn.disabled=false;
         btn.textContent='Tenho interesse nesse app';
