@@ -143,6 +143,8 @@ html[data-theme="light"] .app-card.treinai{background:linear-gradient(150deg,#ff
 html[data-theme="light"] .app-card.penatrilha{background:linear-gradient(150deg,#dcf5e6,#e3f1ff)}
 .app-card.rumocerto{background:linear-gradient(150deg,#0a2a4d,#2b1206)}
 html[data-theme="light"] .app-card.rumocerto{background:linear-gradient(150deg,#e3f1ff,#ffe9dd)}
+.app-card.aprendee{background:linear-gradient(150deg,#2b1030,#0a2a3d)}
+html[data-theme="light"] .app-card.aprendee{background:linear-gradient(150deg,#fde7f3,#e2f2ff)}
 .app-card.subnetlab{background:linear-gradient(150deg,#0a2436,#1d1038)}
 html[data-theme="light"] .app-card.subnetlab{background:linear-gradient(150deg,#e2f2ff,#efe7ff)}
 .app-card.aureon{background:linear-gradient(150deg,#2b1d05,#160f33)}
@@ -480,6 +482,23 @@ footer .copy{margin-top:16px;font-size:.9rem}
         <p class="highlight">Seu caminho, no rumo certo.</p>
         <button class="btn" type="button" id="btnInteresseRumoCerto">Tenho interesse nesse app</button>
         <p class="interesse-status" id="statusInteresseRumoCerto" role="status" aria-live="polite"></p>
+      </article>
+      <article class="app-card aprendee">
+        <div class="seal novidade" role="img" aria-label="Em breve — novidade"><div class="burst"></div><span>Em breve<br>— novidade</span></div>
+        <div class="app-ico" aria-hidden="true">📚</div>
+        <span class="cat">Educação · Idiomas e xadrez</span>
+        <h3>Aprendeê</h3>
+        <p>Aprender um pouquinho por dia, com lições curtinhas e a Fafá de professora: idiomas e xadrez no mesmo aplicativo, no seu ritmo.</p>
+        <ul class="feats">
+          <li>Inglês, português, espanhol, italiano, japonês, mandarim e Libras, em trilhas de lições curtas</li>
+          <li>Xadrez do zero: como cada peça anda e desafios de xeque-mate</li>
+          <li>XP, sequência de dias e medalhas para manter o ânimo</li>
+          <li>Lembrete da lição do dia, no horário que você escolher</li>
+          <li>Menus do aplicativo em português, inglês ou espanhol</li>
+        </ul>
+        <p class="highlight">Um degrau de cada vez, todo dia.</p>
+        <button class="btn" type="button" id="btnInteresseAprendee">Tenho interesse nesse app</button>
+        <p class="interesse-status" id="statusInteresseAprendee" role="status" aria-live="polite"></p>
       </article>
       <article class="app-card subnetlab">
         <div class="seal novidade" role="img" aria-label="Em breve — novidade"><div class="burst"></div><span>Em breve<br>— novidade</span></div>
@@ -1079,6 +1098,49 @@ footer .copy{margin-top:16px;font-size:.9rem}
         try{localStorage.setItem('interesseRumoCerto','1');}catch(e){}
         btn.textContent='Interesse registrado ✓';
         status.textContent='Obrigado pelo interesse! Em breve o Rumo Certo chega pra todo mundo.';
+      }else{
+        btn.disabled=false;
+        btn.textContent='Tenho interesse nesse app';
+        status.textContent='Não foi possível registrar agora. Tente de novo daqui a pouco.';
+      }
+    }).catch(function(){
+      btn.disabled=false;
+      btn.textContent='Tenho interesse nesse app';
+      status.textContent='Não foi possível registrar agora. Tente de novo daqui a pouco.';
+    });
+  });
+})();
+// botão de interesse no Aprendeê: registra o interesse no e-mail da Ginho's Software
+(function(){
+  var btn=document.getElementById('btnInteresseAprendee');
+  var status=document.getElementById('statusInteresseAprendee');
+  if(!btn||!status){return;}
+  try{
+    if(localStorage.getItem('interesseAprendee')){
+      btn.disabled=true;
+      btn.textContent='Interesse registrado ✓';
+      status.textContent='Obrigado! Seu interesse já está registrado.';
+      return;
+    }
+  }catch(e){}
+  btn.addEventListener('click',function(){
+    btn.disabled=true;
+    btn.textContent='Registrando...';
+    fetch('https://api.web3forms.com/submit',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({
+        access_key:'1b534b9b-5f15-4139-9df6-f8b752c9a77e',
+        name:'Interessado no Aprendeê',
+        subject:"[Ginho's Software] Interesse no Aprendeê",
+        message:'Uma pessoa clicou em "Tenho interesse nesse app" no cartão do Aprendeê no site da Ginho\'s Software.',
+        from_name:"Ginho's Software - Site"
+      })
+    }).then(function(r){return r.json();}).then(function(data){
+      if(data && (data.success===true || data.success==='true')){
+        try{localStorage.setItem('interesseAprendee','1');}catch(e){}
+        btn.textContent='Interesse registrado ✓';
+        status.textContent='Obrigado pelo interesse! Em breve o Aprendeê chega pra todo mundo.';
       }else{
         btn.disabled=false;
         btn.textContent='Tenho interesse nesse app';
