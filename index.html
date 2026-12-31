@@ -500,6 +500,91 @@ footer .copy{margin-top:16px;font-size:.9rem}
         </form>
         <p class="interesse-status" id="statusOrcamentoAureon" role="status" aria-live="polite"></p>
       </article>
+      <article class="app-card aureon">
+        <div class="seal novidade" role="img" aria-label="Em breve — novidade"><div class="burst"></div><span>Em breve<br>— novidade</span></div>
+        <div class="app-ico" aria-hidden="true">🎫</div>
+        <span class="cat">ITSM · Gestão de chamados e suporte</span>
+        <h3>Aureon ITSM</h3>
+        <ul class="feats">
+          <li>Abertura de chamados: registro rápido de solicitações e incidentes.</li>
+          <li>Fila de atendimento: organização dos chamados por equipe e responsável.</li>
+          <li>Prioridades: classificação por urgência e impacto para atender primeiro o que importa.</li>
+          <li>SLA: controle de prazos de resposta e solução, com alertas de vencimento.</li>
+          <li>Histórico completo: acompanhamento de cada chamado do início à solução.</li>
+          <li>Relatórios e indicadores: análise de atendimentos, prazos e desempenho da equipe.</li>
+          <li>Gestão de usuários e permissões: controle de equipes, acessos e responsabilidades.</li>
+          <li>Servidor seguro: dados protegidos, com login e criptografia.</li>
+        </ul>
+        <p class="highlight">Suporte organizado, do chamado à solução.</p>
+        <button class="btn" type="button" id="btnOrcamentoItsm" aria-expanded="false" aria-controls="formOrcamentoItsm">Quero um orçamento desse app</button>
+        <form class="form-orcamento" id="formOrcamentoItsm" novalidate aria-label="Pedido de orçamento do Aureon ITSM" hidden>
+          <div class="field">
+            <label for="ItsmNome">Nome</label>
+            <input id="ItsmNome" name="nome" type="text" autocomplete="name" required>
+            <p class="erro" id="eItsmNome">Por favor, escreva o seu nome.</p>
+          </div>
+          <div class="field">
+            <label for="ItsmEmpresa">Empresa</label>
+            <input id="ItsmEmpresa" name="empresa" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="ItsmContato">WhatsApp ou e-mail</label>
+            <input id="ItsmContato" name="contato" type="text" autocomplete="email" required>
+            <p class="erro" id="eItsmContato">Por favor, escreva um WhatsApp ou e-mail válido.</p>
+          </div>
+          <div class="field">
+            <label for="ItsmMensagem">Mensagem (opcional)</label>
+            <textarea id="ItsmMensagem" name="mensagem"></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="ItsmSite">Não preencha este campo</label>
+            <input id="ItsmSite" name="site" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="btn" type="submit" id="btnEnviarOrcamentoItsm">Enviar pedido de orçamento</button>
+        </form>
+        <p class="interesse-status" id="statusOrcamentoItsm" role="status" aria-live="polite"></p>
+      </article>
+      <article class="app-card aureon">
+        <div class="seal novidade" role="img" aria-label="Em breve — novidade"><div class="burst"></div><span>Em breve<br>— novidade</span></div>
+        <div class="app-ico" aria-hidden="true">🖥️</div>
+        <span class="cat">Suporte remoto · Acesso seguro</span>
+        <h3>Aureon Acesso Remoto</h3>
+        <ul class="feats">
+          <li>Acesso remoto seguro: conexão com código temporário e autorização na tela do cliente.</li>
+          <li>Transferência de arquivos: envio e recebimento de arquivos durante o atendimento.</li>
+          <li>Chat durante o atendimento: conversa com o cliente sem sair da sessão.</li>
+          <li>Registro das sessões: histórico de acessos para controle e auditoria.</li>
+          <li>Gestão de usuários e permissões: controle de equipes, acessos e responsabilidades.</li>
+        </ul>
+        <p class="highlight">Ajuda na tela do cliente, com segurança e permissão.</p>
+        <button class="btn" type="button" id="btnOrcamentoRemoto" aria-expanded="false" aria-controls="formOrcamentoRemoto">Quero um orçamento desse app</button>
+        <form class="form-orcamento" id="formOrcamentoRemoto" novalidate aria-label="Pedido de orçamento do Aureon Acesso Remoto" hidden>
+          <div class="field">
+            <label for="RemotoNome">Nome</label>
+            <input id="RemotoNome" name="nome" type="text" autocomplete="name" required>
+            <p class="erro" id="eRemotoNome">Por favor, escreva o seu nome.</p>
+          </div>
+          <div class="field">
+            <label for="RemotoEmpresa">Empresa</label>
+            <input id="RemotoEmpresa" name="empresa" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="RemotoContato">WhatsApp ou e-mail</label>
+            <input id="RemotoContato" name="contato" type="text" autocomplete="email" required>
+            <p class="erro" id="eRemotoContato">Por favor, escreva um WhatsApp ou e-mail válido.</p>
+          </div>
+          <div class="field">
+            <label for="RemotoMensagem">Mensagem (opcional)</label>
+            <textarea id="RemotoMensagem" name="mensagem"></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="RemotoSite">Não preencha este campo</label>
+            <input id="RemotoSite" name="site" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="btn" type="submit" id="btnEnviarOrcamentoRemoto">Enviar pedido de orçamento</button>
+        </form>
+        <p class="interesse-status" id="statusOrcamentoRemoto" role="status" aria-live="polite"></p>
+      </article>
 
     </div>
 
@@ -975,6 +1060,86 @@ footer .copy{margin-top:16px;font-size:.9rem}
       btnEnviar.textContent='Enviar pedido de orçamento';
     });
   });
+})();
+
+// botões de orçamento do Aureon ITSM e do Aureon Acesso Remoto
+(function(){
+  function initOrcamento(prefix,produto){
+    var btn=document.getElementById('btnOrcamento'+prefix);
+    var form=document.getElementById('formOrcamento'+prefix);
+    var status=document.getElementById('statusOrcamento'+prefix);
+    var btnEnviar=document.getElementById('btnEnviarOrcamento'+prefix);
+    if(!btn||!form||!status||!btnEnviar){return;}
+    btn.addEventListener('click',function(){
+      var abrir=form.hidden;
+      form.hidden=!abrir;
+      btn.setAttribute('aria-expanded',abrir?'true':'false');
+      if(abrir){document.getElementById(prefix+'Nome').focus();}
+    });
+    function campo(id,erroId,valido){
+      var el=document.getElementById(id), er=document.getElementById(erroId);
+      er.style.display=valido?'none':'block';
+      el.setAttribute('aria-invalid',valido?'false':'true');
+      return valido;
+    }
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault();
+      if(document.getElementById(prefix+'Site').value){return;}
+      var nome=document.getElementById(prefix+'Nome').value.trim();
+      var empresa=document.getElementById(prefix+'Empresa').value.trim();
+      var contato=document.getElementById(prefix+'Contato').value.trim();
+      var mensagem=document.getElementById(prefix+'Mensagem').value.trim();
+      var emailValido=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contato);
+      var whatsValido=contato.replace(/\D/g,'').length>=8;
+      var ok=true;
+      ok=campo(prefix+'Nome','e'+prefix+'Nome',nome.length>=2)&&ok;
+      ok=campo(prefix+'Contato','e'+prefix+'Contato',emailValido||whatsValido)&&ok;
+      if(!ok){
+        var primeiro=form.querySelector('[aria-invalid="true"]');
+        if(primeiro){primeiro.focus();}
+        return;
+      }
+      btnEnviar.disabled=true;
+      btnEnviar.textContent='Enviando...';
+      status.textContent='Enviando o seu pedido de orçamento...';
+      var corpo='Pedido de orçamento do '+produto+' pelo site da Ginho\'s Software.\n\n'
+        +'Nome: '+nome+'\n'
+        +(empresa?'Empresa: '+empresa+'\n':'')
+        +'WhatsApp ou e-mail: '+contato+'\n'
+        +(mensagem?'\nMensagem: '+mensagem+'\n':'');
+      var payload={
+        access_key:'1b534b9b-5f15-4139-9df6-f8b752c9a77e',
+        name:nome,
+        subject:"[Ginho's Software] Pedido de orçamento — "+produto,
+        message:corpo,
+        from_name:"Ginho's Software - Site"
+      };
+      if(emailValido){payload.email=contato;}
+      fetch('https://api.web3forms.com/submit',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify(payload)
+      }).then(function(r){return r.json();}).then(function(data){
+        if(data && (data.success===true || data.success==='true')){
+          form.reset();
+          form.hidden=true;
+          btn.setAttribute('aria-expanded','false');
+          btn.disabled=true;
+          btn.textContent='Pedido enviado ✓';
+          status.textContent='Obrigado! Seu pedido de orçamento foi enviado e a gente responde em breve.';
+        }else{
+          status.textContent='Não foi possível enviar agora. Tente de novo ou escreva para serginhophn@gmail.com.';
+        }
+      }).catch(function(){
+        status.textContent='Não foi possível enviar agora. Tente de novo ou escreva para serginhophn@gmail.com.';
+      }).finally(function(){
+        btnEnviar.disabled=false;
+        btnEnviar.textContent='Enviar pedido de orçamento';
+      });
+    });
+  }
+  initOrcamento('Itsm','Aureon ITSM');
+  initOrcamento('Remoto','Aureon Acesso Remoto');
 })();
 </script>
 </body>
