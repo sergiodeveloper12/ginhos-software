@@ -648,6 +648,50 @@ footer .copy{margin-top:16px;font-size:.9rem}
         </form>
         <p class="interesse-status" id="statusOrcamentoRemoto" role="status" aria-live="polite"></p>
       </article>
+      <article class="app-card aureon">
+        <div class="seal novidade" role="img" aria-label="Em breve — novidade"><div class="burst"></div><span>Em breve<br>— novidade</span></div>
+        <div class="app-ico" aria-hidden="true">💬</div>
+        <span class="cat">ATENDIMENTO INTELIGENTE | AGENTE VIRTUAL PARA SUA EMPRESA</span>
+        <h3>Aureon Atendimento</h3>
+        <p>Um agente virtual inteligente que trabalha diretamente no site da sua empresa, interage com visitantes, responde dúvidas, organiza pedidos e encaminha solicitações, oferecendo atendimento rápido e eficiente, mesmo quando sua equipe não está disponível.</p>
+        <p style="margin-top:18px"><strong>O que a Aureon faz:</strong></p>
+        <ul class="feats" style="margin-top:6px">
+          <li><strong>Atendimento automático:</strong> recebe e atende visitantes diretamente no site da sua empresa, a qualquer hora.</li>
+          <li><strong>Organização de pedidos:</strong> recebe solicitações e encomendas, como pedidos de padarias, restaurantes e outros estabelecimentos, mantendo tudo organizado por horário.</li>
+          <li><strong>Respostas instantâneas:</strong> esclarece dúvidas frequentes sobre horários de funcionamento, cardápios, produtos, preços, prazos e formas de pagamento.</li>
+          <li><strong>Atendimento humanizado:</strong> quando não consegue resolver uma solicitação, encaminha a conversa para um profissional da sua equipe.</li>
+          <li><strong>Histórico de atendimentos:</strong> registra conversas, solicitações e pedidos para facilitar o acompanhamento e a gestão do atendimento.</li>
+        </ul>
+        <p class="highlight">Sua empresa atendendo clientes 24 horas por dia, 7 dias por semana, sem depender de uma equipe disponível o tempo todo.</p>
+        <p style="margin-top:14px"><strong>Agende uma demonstração e conheça a Aureon Atendimento!</strong></p>
+        <button class="btn" type="button" id="btnOrcamentoAtendimento" aria-expanded="false" aria-controls="formOrcamentoAtendimento">Agende um Orçamento conosco</button>
+        <form class="form-orcamento" id="formOrcamentoAtendimento" novalidate aria-label="Pedido de orçamento do Aureon Atendimento" hidden>
+          <div class="field">
+            <label for="AtendimentoNome">Nome</label>
+            <input id="AtendimentoNome" name="nome" type="text" autocomplete="name" required>
+            <p class="erro" id="eAtendimentoNome">Por favor, escreva o seu nome.</p>
+          </div>
+          <div class="field">
+            <label for="AtendimentoEmpresa">Empresa</label>
+            <input id="AtendimentoEmpresa" name="empresa" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="AtendimentoContato">WhatsApp ou e-mail</label>
+            <input id="AtendimentoContato" name="contato" type="text" autocomplete="email" required>
+            <p class="erro" id="eAtendimentoContato">Por favor, escreva um WhatsApp ou e-mail válido.</p>
+          </div>
+          <div class="field">
+            <label for="AtendimentoMensagem">Mensagem (opcional)</label>
+            <textarea id="AtendimentoMensagem" name="mensagem"></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="AtendimentoSite">Não preencha este campo</label>
+            <input id="AtendimentoSite" name="site" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button class="btn" type="submit" id="btnEnviarOrcamentoAtendimento">Enviar pedido de orçamento</button>
+        </form>
+        <p class="interesse-status" id="statusOrcamentoAtendimento" role="status" aria-live="polite"></p>
+      </article>
 
     </div>
 
@@ -1229,7 +1273,7 @@ footer .copy{margin-top:16px;font-size:.9rem}
   });
 })();
 
-// botões de orçamento do Aureon ITSM e do Aureon Service Desk
+// botões de orçamento do Aureon ITSM, do Aureon Service Desk e do Aureon Atendimento
 (function(){
   function initOrcamento(prefix,produto){
     var btn=document.getElementById('btnOrcamento'+prefix);
@@ -1307,6 +1351,7 @@ footer .copy{margin-top:16px;font-size:.9rem}
   }
   initOrcamento('Itsm','Aureon ITSM');
   initOrcamento('Remoto','Aureon Service Desk');
+  initOrcamento('Atendimento','Aureon Atendimento');
 })();
 </script>
 </body>
